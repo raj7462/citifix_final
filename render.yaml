@@ -1,0 +1,42 @@
+# Render Blueprint for the City Fix API. Values marked sync:false are entered in the Render dashboard.
+services:
+  - type: web
+    name: cityfix-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: BREVO_SENDER_NAME
+        value: City Fix Portal
+      - key: HIGHER_AUTHORITY_SLA_HOURS
+        value: "72"
+      - key: HIGHER_AUTHORITY_EMAIL
+        sync: false
+      - key: DEMO_MODE
+        value: "false"

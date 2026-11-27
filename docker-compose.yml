@@ -1,0 +1,36 @@
+# Local stack. Create a .env file next to this one with JWT_SECRET (32+ random characters).
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/cityfix
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env}
+      - CLIENT_URL=http://localhost:8080
+      # Local stack uses disk storage and prints email codes to the server log.
+      - NODE_ENV=development
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      - mongo
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo_data:
+  uploads_data:

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Fix — Offline Mode</title>
+<style>
+  body { margin: 0; background: #FAF6ED; color: #17261F; font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; padding: 24px; text-align: center; }
+  .card { max-width: 440px; background: #fff; border: 1px solid rgba(18,49,41,.15); border-radius: 24px; padding: 32px; box-shadow: 0 20px 44px rgba(11,34,27,.1); }
+  h1 { color: #123129; margin: 0 0 12px; font-size: 28px; }
+  p { color: #4E5E55; line-height: 1.6; margin: 0 0 20px; }
+  button { background: #C4622D; color: #fff; border: 0; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>You are currently offline</h1>
+    <p>Open City Fix to see complaints saved on this device. Queued reports are sent when you reconnect.</p>
+    <button onclick="window.location.reload()">Try reconnecting</button>
+  </div>
+</body>
+</html>
